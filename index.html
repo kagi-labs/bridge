@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMO Magic Link</title>
+    <script>
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const file = urlParams.get('file');
+            const vault = urlParams.get('vault') || 'BMOVault';
+            if (file) {
+                const obsidianUrl = 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(file);
+                window.location.href = obsidianUrl;
+                // Fallback for UI
+                document.getElementById('manual').href = obsidianUrl;
+                document.getElementById('status').innerText = "Beaming you to Obsidian...";
+            } else {
+                document.getElementById('status').innerText = "No file specified! BMO is confused.";
+            }
+        };
+    </script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #1a1b26; color: #c0caf5; margin: 0; }
+        .box { background: #24283b; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
+        h1 { color: #7aa2f7; margin-bottom: 10px; }
+        p { color: #9ab1e1; margin-bottom: 30px; }
+        a { background: #7aa2f7; color: #1a1b26; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; transition: opacity 0.2s; }
+        a:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1 id="status">Waking up the magic...</h1>
+        <p>If Obsidian doesn't open automatically, click below:</p>
+        <a id="manual" href="#">Open in Obsidian</a>
+    </div>
+</body>
+</html>
